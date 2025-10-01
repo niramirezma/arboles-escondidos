@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Interfaz Completa</title>
+<style>
+/* Fondo por defecto: 30% */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('imagenes/fondo.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.3; 
+  z-index: -1; 
+}
+
+/* Fondo para la página de ranking: 10% */
+.pagina-ranking::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('imagenes/fondo.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.1; 
+  z-index: -1;
+}
+
+/* CABECERA */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(235,125,41,0.95);
+  color: #fff;
+  text-align: center;
+  padding: 10px 0;
+  font-size: 20px;
+  font-weight: bold;
+  z-index: 10; 
+}
+
+/* Ajuste para que el contenido no se esconda debajo de la cabecera */
+main { 
+  flex: 1; 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  justify-content: flex-start; 
+  text-align: center; 
+  transition: background-color 0.3s; 
+  overflow: hidden; 
+  padding-top: 60px; 
+}
+
+footer { 
+  position: fixed; 
+  bottom: 0; 
+  width: 100%; 
+  background-color: #eb7d29; 
+  display: flex; 
+  justify-content: center; 
+  gap: 20px; 
+  padding: 15px 0; 
+  z-index: 10;
+}
+
+/* Botones generales */
+.boton { 
+  background-color: #fff; 
+  color: #eb7d29; 
+  border: none; 
+  font-size: 16px; 
+  border-radius: 8px; 
+  cursor: pointer; 
+  font-weight: bold; 
+  transition: 0.3s; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  width: 70px; 
+  height: 70px; 
+  padding: 0;
+}
+.boton:hover { background-color: #ffd7b2; }
+.boton img { width: 30px; height: 30px; transition: transform 0.2s; }
+.boton-ranking img { width: 50px; height: 50px; }
+
+/* Animación parpadeo */
+.boton-animado { 
+  animation: parpadeo 1s infinite; 
+  box-shadow: 0 0 10px #fff; 
+}
+@keyframes parpadeo { 
+  0% { transform: scale(1); background-color: #fff; color: #eb7d29; } 
+  50% { transform: scale(1.1); background-color: #ffd7b2; color: #d85a00; } 
+  100% { transform: scale(1); background-color: #fff; color: #eb7d29; } 
+}
+
+.titulo { font-size: 48px; font-weight: bold; margin-bottom: 20px; }
+#contenidoCamara video { width: 80%; max-width: 800px; border-radius: 8px; border: 2px solid #fff; margin-top: 20px; }
+
+.pagina-principal { color: #fff; }
+.pagina-camara { color: #fff; }
+.pagina-ranking { color: #000; }
+
+.contenido { font-size: 20px; margin-bottom: 20px; }
+
+#tablaRanking {
+  width: 90%;
+  max-width: 500px;
+  border-collapse: collapse;
+  background-color: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+#tablaRanking th, #tablaRanking td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: center;
+}
+#tablaRanking th {
+  background-color: #eb7d29;
+  color: #fff;
+}
+
+.gif-container { display: flex; align-items: center; justify-content: center; gap: 20px; margin-top: 20px; flex-wrap: wrap;}
+.gif-chingolo { max-width: 300px; height: auto; }
+.dialogo { 
+  background-color: #fff; 
+  color: #000;  
+  padding: 15px 20px; 
+  border-radius: 12px; 
+  max-width: 320px; 
+  position: relative; 
+  font-size: 18px; 
+  text-align: left; 
+  display: flex; 
+  flex-direction: column; 
+  align-items: flex-start; 
+  gap: 15px;
+  box-sizing: border-box;
+}
+.dialogo::after { content: ""; position: absolute; top: 50%; right: -15px; transform: translateY(-50%); border-width: 10px; border-style: solid; border-color: transparent transparent transparent #fff;}
+.boton-siguiente { background-color: #eb7d29; color: #fff; border: none; padding: 8px 16px; font-size: 16px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; align-self: center;}
+.boton-siguiente:hover { background-color: #ff9c4c; }
+
+.cursor { display: inline-block; width: 8px; background-color: #333; animation: blink 0.8s infinite; margin-left: 2px;}
+@keyframes blink { 0%,50% { opacity: 1; } 50.1%,100% { opacity: 0; } }
+
+#cronometro { 
+  font-size: 24px; 
+  font-weight: bold; 
+  margin-bottom: 10px; 
+  color: #eb7d29; 
+}
+#texto-dialogo { 
+  min-height: 90px; 
+  line-height: 1.4;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  width: 100%;
+}
+
+input.nombre { padding: 6px 10px; font-size: 16px; border-radius: 6px; border: 1px solid #ccc; width: 90%; text-align: center; margin-top: 10px; box-sizing: border-box; }
+
+/* Textos de cámara en color tomate */
+.pagina-camara .titulo { color: #eb7d29; }
+.pagina-camara .contenido { color: #eb7d29; }
+</style>
+</head>
+<body>
+
+<header>
+  🌳 Caza de Tesoros - Exploradora 🌳
+</header>
+
+<main id="mainContenido" class="pagina-principal">
+  <div id="contenidoPrincipal">
+    <div class="titulo"></div>
+    <div id="cronometro">00:00</div>
+    <div class="contenido"></div>
+    <div class="gif-container">
+      <div class="dialogo">
+        <div id="texto-dialogo"></div>
+        <button id="btnSiguiente" class="boton-siguiente" onclick="accionSiguiente()">Siguiente</button>
+      </div>
+      <img src="imagenes/chingolo.gif" alt="Pájaro chingolo animado" class="gif-chingolo">
+    </div>
+  </div>
+
+  <div id="contenidoCamara" style="display:none;">
+    <div class="titulo">Escanéa tu código QR</div>
+    <div class="contenido">Apunta la cámara al código QR.</div>
+    <video id="video" autoplay playsinline></video>
+    <canvas id="canvas" hidden></canvas>
+  </div>
+
+  <div id="contenidoRanking" style="display:none;">
+    <div class="titulo">Ranking de jugadores</div>
+    <div class="contenido">Aquí se encuentran registrados todos los jugadores:</div>
+    <table id="tablaRanking">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nombre</th>
+          <th>Tiempo</th>
+        </tr>
+      </thead>
+      <tbody>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<footer>
+  <button class="boton" onclick="mostrarPagina('principal')">
+    <img src="imagenes/Lupa.png" alt="Lupa">
+  </button>
+  <button id="btnCamara" class="boton" onclick="mostrarPagina('camara')">
+    <img src="imagenes/camara.png" alt="Cámara">
+  </button>
+  <button class="boton boton-ranking" onclick="mostrarPagina('ranking')">
+    <img src="imagenes/ranking.png" alt="Ranking">
+  </button>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/jsqr/dist/jsQR.js"></script>
+<script>
+const velocidad = 20;
+const introTexto = "¡Hola, exploradora! Soy tu guía en esta Caza de Tesoros. El juego es sencillo: escanea los códigos QR que encontrarás en los árboles, resuelve las adivinanzas y sigue las pistas para descubrir el siguiente árbol. Tu tiempo se registrará y al final podrás ver tu puesto en el ranking. ¿Listo? ¡El cronómetro comienza ahora!";
+const primerReto = "Soy alto, con un tronco fuerte y mis hojas están al final de mis ramas.. ¿Me encontraste? Pista: soy el mas grande del parque";
+const mensajeQR1 = "¡Excelente,! Has resuelto la primera pista. Aquí va la siguiente… ¡Prepárate, que ahora se pone un poco más difícil!";
+const segundoReto = "Tengo hojas grandes y pequeñas, mi forma es en punta. ¿Qué árbol soy?";
+const mensajeQR2 = "¡Impresionante! Superaste otro desafío. Ahora sí, llegó la parte más complicada… ¿estás lista?";
+const tercerReto = "Soy árbol andino de flores encendidas, rojo, rosado intenso que al frío da vida. ¿Quién soy?";
+
+let etapa=0;
+let qrEscaneado=false;
+let streamGlobal=null;
+let tiempo=0;
+let cronometroInterval=null;
+
+function iniciarCronometro(){
+  if(cronometroInterval) clearInterval(cronometroInterval);
+  cronometroInterval = setInterval(()=>{
+    tiempo++;
+    let min=Math.floor(tiempo/60).toString().padStart(2,'0');
+    let sec=(tiempo%60).toString().padStart(2,'0');
+    document.getElementById('cronometro').textContent=`${min}:${sec}`;
+  },1000);
+}
+function detenerCronometro(){ if(cronometroInterval) clearInterval(cronometroInterval); cronometroInterval = null; }
+
+function efectoMaquina(texto, callback){
+  const cont=document.getElementById("texto-dialogo");
+  cont.innerHTML="";
+  let i=0;
+  const cursor=document.createElement("span");
+  cursor.className="cursor";
+  cont.appendChild(cursor);
+  function escribir(){
+    if(i<texto.length){
+      cursor.insertAdjacentText("beforebegin", texto.charAt(i));
+      i++;
+      setTimeout(escribir, velocidad);
+    } else{ 
+      cursor.remove();
+      if(callback) callback();
+    }
+  }
+  escribir();
+}
+
+window.addEventListener("load", () => { efectoMaquina(introTexto); });
+
+function accionSiguiente(){
+  const btnSiguiente = document.getElementById("btnSiguiente");
+  if(etapa===0){ etapa=1; efectoMaquina(primerReto, null); iniciarCronometro(); }
+  else if(etapa===1){ mostrarPagina('camara'); }
+  else if(etapa===2 && qrEscaneado){ etapa=3; efectoMaquina(segundoReto, null);}
+  else if(etapa===3){ mostrarPagina('camara'); }
+  else if(etapa===4 && qrEscaneado){ etapa=5; efectoMaquina(tercerReto, null);}
+  else if(etapa===5){ etapa=6; alert("Ahora escanea el último código QR para finalizar el juego."); }
+  else if(etapa===6){ mostrarPagina('camara'); }
+  else if(etapa===7){ 
+    detenerCronometro();
+    const min=Math.floor(tiempo/60);
+    const sec=tiempo%60;
+    const mensajeFinal = `Terminaste en ${min} minutos y ${sec} segundos. ¡Felicidades! Ingresa tu nombre para el ranking.`;
+    efectoMaquina(mensajeFinal, () => {
+      const cont = document.getElementById("texto-dialogo");
+      let input = document.createElement("input");
+      input.className = "nombre";
+      input.placeholder = "Tu nombre";
+      cont.appendChild(input);
+      btnSiguiente.textContent = "Guardar y Continuar";
+      btnSiguiente.onclick = () => {
+        guardarEnRanking(input.value, tiempo);
+        efectoMaquina("Gracias por jugar conmigo. ¡Fue un placer acompañarte! Nos vemos en tu próxima aventura.");
+        btnSiguiente.style.display = "none";
+        input.style.display = "none";
+      };
+    });
+  }
+}
+
+function guardarEnRanking(nombre, segundos){
+    const jugador = { nombre: nombre.trim() || "Explorador", tiempo: segundos };
+    const ranking = JSON.parse(localStorage.getItem('rankingJugadores') || "[]");
+    ranking.push(jugador);
+    ranking.sort((a,b) => a.tiempo - b.tiempo);
+    localStorage.setItem('rankingJugadores', JSON.stringify(ranking));
+    actualizarRanking(); 
+    mostrarPagina('ranking');
+}
+
+function actualizarRanking(){
+    const tbody = document.querySelector("#tablaRanking tbody");
+    tbody.innerHTML="";
+    const ranking = JSON.parse(localStorage.getItem('rankingJugadores') || "[]");
+    ranking.forEach((j,i)=>{
+        const min=Math.floor(j.tiempo/60).toString().padStart(2,'0');
+        const sec=(j.tiempo%60).toString().padStart(2,'0');
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${i+1}</td><td>${escapeHtml(j.nombre)}</td><td>${min}:${sec}</td>`;
+        tbody.appendChild(tr);
+    });
+}
+
+function escapeHtml(text) {
+  const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+  return String(text).replace(/[&<>"']/g, function(m) { return map[m]; });
+}
+
+function mostrarPagina(pagina){
+    document.getElementById('contenidoPrincipal').style.display='none';
+    document.getElementById('contenidoCamara').style.display='none';
+    document.getElementById('contenidoRanking').style.display='none';
+    const main=document.getElementById('mainContenido');
+    if(pagina==='principal'){ 
+        document.getElementById('contenidoPrincipal').style.display='block'; 
+        main.className='pagina-principal'; 
+        detenerCamara(); 
+    }
+    else if(pagina==='camara'){ 
+        document.getElementById('contenidoCamara').style.display='block'; 
+        main.className='pagina-camara'; 
+        iniciarCamara(); 
+        document.getElementById('btnCamara').classList.remove('boton-animado'); 
+    }
+    else if(pagina==='ranking'){ 
+        document.getElementById('contenidoRanking').style.display='block'; 
+        main.className='pagina-ranking'; 
+        actualizarRanking(); 
+        detenerCamara(); 
+    }
+}
+
+async function iniciarCamara(){
+    try{
+        const video=document.getElementById('video');
+        const canvas=document.getElementById('canvas');
+        const context=canvas.getContext('2d');
+        streamGlobal=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
+        video.srcObject=streamGlobal; 
+        video.setAttribute("playsinline",true); 
+        video.play();
+        function escanearQR(){
+            if(video.readyState===video.HAVE_ENOUGH_DATA){
+                canvas.width=video.videoWidth; 
+                canvas.height=video.videoHeight;
+                context.drawImage(video,0,0,canvas.width,canvas.height);
+                const imageData=context.getImageData(0,0,canvas.width,canvas.height);
+                const code=jsQR(imageData.data,canvas.width,canvas.height);
+                if(code){
+                    if(etapa===1){ qrEscaneado=true; etapa=2; efectoMaquina(mensajeQR1); mostrarPagina('principal'); }
+                    else if(etapa===3){ qrEscaneado=true; etapa=4; efectoMaquina(mensajeQR2); mostrarPagina('principal'); }
+                    else if(etapa===6){ qrEscaneado=true; etapa=7; mostrarPagina('principal'); accionSiguiente(); }
+                }
+            }
+            requestAnimationFrame(escanearQR);
+        }
+        requestAnimationFrame(escanearQR);
+    } catch(error){ 
+        alert('No se pudo acceder a la cámara: '+error.message); 
+    }
+}
+
+function detenerCamara(){ 
+    if(streamGlobal){ 
+        streamGlobal.getTracks().forEach(track=>track.stop()); 
+        streamGlobal=null; 
+    } 
+}
+</script>
+</body>
+</html>
